@@ -62,7 +62,9 @@ main{
 
 .article-index-1{
     display: flex;
+    padding-left: 200px;
 }
+
 
 button{
     border: none;

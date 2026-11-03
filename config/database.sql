@@ -11,10 +11,9 @@ insert into usuario(matricula, email, senha, nome) values (20241134010011, "j.ga
 select * from usuario;
 
 
-create table intrumentos(
+create table instrumentos(
 id int primary key auto_increment,
-cod int unique not null,
+cod int unique,
 nome varchar(150) not null,
-modelo varchar(200),
-
+modelo varchar(200)
 );
