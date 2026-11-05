@@ -15,5 +15,18 @@
         <input type="password" name="pass" id="pass-input" placeholder="digite sua senha!" required>
         <button type="submit">Entrar</button>
     </form>
+
+    <?php 
+        $erro = $_GET['erro'] ?? null;
+        if ($erro == 1) : ?>
+            <script>alert('Preencha todos os campos!');</script>
+        <?php endif; 
+        if ($erro == 2) : ?>
+            <script>alert('Usuário não encontrado!');</script>
+        <?php endif;
+        if ($erro == 3) : ?>
+            <script>alert('Senha incorreta!');</script>
+        <?php endif;
+        ?>
 </body>
 </html>

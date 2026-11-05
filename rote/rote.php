@@ -1,11 +1,14 @@
 <?php 
 require_once __DIR__ . '/../controllers/instrumentsController.php';
-$controller = new InstrumentsController();
-$action = $_GET['action'] ?? 'listar';
+$instrumentosController = new InstrumentsController();
+$action = $_GET['action'] ?? '';
 
 switch ($action) {
-    case 'criar':
-        $controller->criar();
+    case 'intCriar':
+        $instrumentosController->criar();
+        break;
+    case 'intListar':
+        $instrumentosController->listar();
         break;
     // case 'excluir':
     //     $controller->excluir();
@@ -14,7 +17,6 @@ switch ($action) {
     //     $controller->editar();
     //     break;
     default:
-        $controller->listar();
         break;
 }
 ?>

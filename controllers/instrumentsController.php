@@ -18,15 +18,21 @@
             if ($nome !== '' && $modelo !== '') {
                 $resultado = $this->instrumentsModel->criar($nome, $modelo);
                 if ($resultado === true) {
-                        header('Location: /musif/rote/rote.php');
-                        exit;
+                    header("Location: /musif/rote/rote.php?action=intListar");
+                    exit;
+
                 }
             }
         }
 
         public function listar() {
             $instrumentos = $this->instrumentsModel->listar();
-            include __DIR__ . '/../views/partials/instruments_crud.php';
+
+            if (isset($instrumentos)) {
+                require __DIR__ . '/../views/index.php';
+            }
+            
+
         }
     }
 ?>

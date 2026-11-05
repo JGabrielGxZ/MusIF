@@ -15,15 +15,24 @@
             
 
             if ($resultado !== false) {
-                $_SESSION['matricula'] = $resultado['matricula'];
+                if (password_verify($pass, $resultado['senha'])) {
+                    $_SESSION['usuario_id'] = $resultado['id'];
+                    $_SESSION['matricula'] = $resultado['matricula'];
                 
-                header('Location: ../index.php');
-                exit;
+                    header('Location: /musif/views/index.php');
+                    exit;
+                } else {
+                    header('Location: /musif/views/login.php?erro=3');
+                    exit;
+                }
+                
             } else {
-                echo "Matricula ou senha incorreta.";
+                header('Location: /musif/views/login.php?erro=2');
+                exit;
             }
         } else {
-            echo "Preencha a matricula e a senha";
+            header('Location: /musif/views/login.php?erro=1');
+            exit;
         }
     }
     

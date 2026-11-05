@@ -12,11 +12,7 @@
             $stmt->execute();
             $usuario = $stmt->fetch();
 
-            if ($usuario !== false) {
-                if (password_verify($pass, $usuario['senha'])) {
-                    return $usuario;
-                }
-            }
+            return $usuario;
         }
 
     }

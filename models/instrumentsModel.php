@@ -24,7 +24,7 @@
             return $stmt->execute();
         }
 
-        public function listar(): array {
+        public function listar() {
             $sql = "SELECT * FROM instrumentos"; 
             $stmt = $this->conn->prepare($sql);
             $stmt->execute();
