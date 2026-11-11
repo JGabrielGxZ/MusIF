@@ -22,15 +22,16 @@
                     exit;
 
                 }
+            } else {
+                header("Location: /musif/rote/rote.php?action=intListar&erro=1");
+                exit;
             }
         }
 
         public function listar() {
             $instrumentos = $this->instrumentsModel->listar();
 
-            if (isset($instrumentos)) {
-                require __DIR__ . '/../views/index.php';
-            }
+            include __DIR__ . '/../views/index.php';
             
 
         }

@@ -2,14 +2,19 @@
 
 <form action="/musif/rote/rote.php?action=intCriar" method="post">
     <label for="name">Nome</label>
-    <input type="text" id="name" name="name" placeholder="Nome do Instrumento">
+    <input type="text" id="name" name="name" placeholder="Nome do Instrumento" required>
 
     <label for="modelo">Modelo</label>
-    <input type="text" id="modelo" name="modelo" placeholder="Modelo do Instrumento">
+    <input type="text" id="modelo" name="modelo" placeholder="Modelo do Instrumento" required>
 
     <button type="submit" name="opcao" value="C">Criar</button>
 </form>
 
+<?php 
+    $erro = $_GET['erro'] ?? '';
+    if ($erro === 1) : ?>
+<h1>PREENCHA ALGO NOS CAMPOS!</h1>
+<?php endif;?>
 <?php 
 if (!empty($instrumentos)) : ?>
     <ul>
